@@ -1102,6 +1102,7 @@ function renderProductCards(products){
         ${waMsgPreview}
         <div class="product-actions">
           ${p.youtubeId?`<a href="https://www.youtube.com/watch?v=${p.youtubeId}" target="_blank" class="btn btn-sm" style="background:rgba(255,0,0,.15);color:#f87171;border:1px solid rgba(248,113,113,.3)">▶ Video</a>`:''}
+          <button class="btn btn-sm" style="background:rgba(167,139,250,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.35)" onclick="copyProductLink('${id}')">🔗 Copy Link</button>
           <button class="btn btn-sm" style="background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.3)" onclick="editProduct('${id}')">✏️ Edit</button>
           <button class="btn btn-danger btn-sm" onclick="deleteProduct('${id}')">🗑 Delete</button>
         </div>
@@ -1109,6 +1110,12 @@ function renderProductCards(products){
   });
 }
 
+window.copyProductLink=async(id)=>{
+  const base=location.href.split('#')[0].split('?')[0].replace(/admin\.html$/,'');
+  const url=base+'?product='+encodeURIComponent(id);
+  try{ await navigator.clipboard.writeText(url); alert('Product link copied:\n'+url); }
+  catch(e){ prompt('Copy this product link:',url); }
+};
 window.deleteProduct=async(id)=>{
   if(!confirm('Delete this product? This cannot be undone.'))return;
   await deleteDoc(doc(db,'products',id));
