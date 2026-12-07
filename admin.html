@@ -382,9 +382,9 @@ td{padding:.85rem 1rem;vertical-align:middle}
             <option value="name">Name (A–Z)</option>
             <option value="price">Price</option>
             <option value="category">Category</option>
-            <option value="productCode">Product Code</option>
+            <option value="productCode" selected>Product Code</option>
           </select>
-          <button class="sort-dir" id="sortDirBtn" onclick="toggleSortDir()" title="Toggle sort direction">↓ Desc</button>
+          <button class="sort-dir" id="sortDirBtn" onclick="toggleSortDir()" title="Toggle sort direction">↑ Asc</button>
 
           <label style="margin-left:.4rem">Category</label>
           <select class="filter-cat" id="filterCat" onchange="applySortFilter()">
@@ -991,7 +991,7 @@ async function loadDashboard(){
 
 // ── PRODUCTS ──────────────────────────────────────
 let allProducts = [];
-let sortDir = 'desc'; // 'asc' | 'desc'
+let sortDir = 'asc'; // 'asc' | 'desc'
 
 window.toggleSortDir = function(){
   sortDir = sortDir === 'desc' ? 'asc' : 'desc';
