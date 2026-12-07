@@ -1505,27 +1505,29 @@ body.light .pcard-code{background:rgba(100,80,200,.08);color:#7c3ce8;border-colo
     <a class="sb-a" href="#contact"><span class="sb-ico">✉️</span>Contact</a>
     <div class="sb-div"></div>
     <div class="sb-lbl">Categories</div>
-    <button class="sb-a" onclick="sbFilter('all',this)"><span class="sb-ico">📂</span>All Projects</button>
-    <button class="sb-a" onclick="sbFilter('iot',this)"><span class="sb-ico">🌐</span>IoT</button>
-    <button class="sb-a" onclick="sbFilter('arduino',this)"><span class="sb-ico">♾️</span>Arduino</button>
-    <button class="sb-a" onclick="sbFilter('esp32',this)"><span class="sb-ico">📶</span>ESP32</button>
-    <button class="sb-a" onclick="sbFilter('agriculture',this)"><span class="sb-ico">🌾</span>Agriculture</button>
-    <button class="sb-a" onclick="sbFilter('electrical',this)"><span class="sb-ico">⚡</span>Electrical</button>
-    <button class="sb-a" onclick="sbFilter('gsm',this)"><span class="sb-ico">📡</span>GSM</button>
-    <button class="sb-a" onclick="sbFilter('solar',this)"><span class="sb-ico">☀️</span>Solar</button>
-    <button class="sb-a" onclick="sbFilter('rfid',this)"><span class="sb-ico">🪪</span>RFID</button>
-    <button class="sb-a" onclick="sbFilter('motor',this)"><span class="sb-ico">⚙️</span>Motor</button>
-    <button class="sb-a" onclick="sbFilter('robotics',this)"><span class="sb-ico">🤖</span>Robotics</button>
-    <button class="sb-a" onclick="sbFilter('wireless',this)"><span class="sb-ico">📶</span>Wireless Energy</button>
-    <button class="sb-a" onclick="sbFilter('8051',this)"><span class="sb-ico">🔬</span>8051</button>
-    <button class="sb-a" onclick="sbFilter('transformer',this)"><span class="sb-ico">🔧</span>Transformer</button>
-    <button class="sb-a" onclick="sbFilter('powerelectronics',this)"><span class="sb-ico">⚡</span>Power Electronics</button>
-    <button class="sb-a" onclick="sbFilter('plc',this)"><span class="sb-ico">🖥️</span>PLC</button>
-    <button class="sb-a" onclick="sbFilter('simulation',this)"><span class="sb-ico">📊</span>Simulation</button>
-    <button class="sb-a" onclick="sbFilter('embedded',this)"><span class="sb-ico">💻</span>Embedded</button>
-    <button class="sb-a" onclick="sbFilter('automation',this)"><span class="sb-ico">🏭</span>Automation</button>
-    <button class="sb-a" onclick="sbFilter('pcb',this)"><span class="sb-ico">🔌</span>PCB Design</button>
-    <button class="sb-a" onclick="sbFilter('mechatronics',this)"><span class="sb-ico">⚙️</span>Mechatronics</button>
+<div id="sbCats">
+    <button class="sb-a" data-cat="all" onclick="sbFilter('all',this)"><span class="sb-ico">📂</span>All Projects</button>
+    <button class="sb-a" data-cat="iot" onclick="sbFilter('iot',this)"><span class="sb-ico">🌐</span>IoT</button>
+    <button class="sb-a" data-cat="arduino" onclick="sbFilter('arduino',this)"><span class="sb-ico">♾️</span>Arduino</button>
+    <button class="sb-a" data-cat="esp32" onclick="sbFilter('esp32',this)"><span class="sb-ico">📶</span>ESP32</button>
+    <button class="sb-a" data-cat="agriculture" onclick="sbFilter('agriculture',this)"><span class="sb-ico">🌾</span>Agriculture</button>
+    <button class="sb-a" data-cat="electrical" onclick="sbFilter('electrical',this)"><span class="sb-ico">⚡</span>Electrical</button>
+    <button class="sb-a" data-cat="gsm" onclick="sbFilter('gsm',this)"><span class="sb-ico">📡</span>GSM</button>
+    <button class="sb-a" data-cat="solar" onclick="sbFilter('solar',this)"><span class="sb-ico">☀️</span>Solar</button>
+    <button class="sb-a" data-cat="rfid" onclick="sbFilter('rfid',this)"><span class="sb-ico">🪪</span>RFID</button>
+    <button class="sb-a" data-cat="motor" onclick="sbFilter('motor',this)"><span class="sb-ico">⚙️</span>Motor</button>
+    <button class="sb-a" data-cat="robotics" onclick="sbFilter('robotics',this)"><span class="sb-ico">🤖</span>Robotics</button>
+    <button class="sb-a" data-cat="wireless" onclick="sbFilter('wireless',this)"><span class="sb-ico">📶</span>Wireless Energy</button>
+    <button class="sb-a" data-cat="8051" onclick="sbFilter('8051',this)"><span class="sb-ico">🔬</span>8051</button>
+    <button class="sb-a" data-cat="transformer" onclick="sbFilter('transformer',this)"><span class="sb-ico">🔧</span>Transformer</button>
+    <button class="sb-a" data-cat="powerelectronics" onclick="sbFilter('powerelectronics',this)"><span class="sb-ico">⚡</span>Power Electronics</button>
+    <button class="sb-a" data-cat="plc" onclick="sbFilter('plc',this)"><span class="sb-ico">🖥️</span>PLC</button>
+    <button class="sb-a" data-cat="simulation" onclick="sbFilter('simulation',this)"><span class="sb-ico">📊</span>Simulation</button>
+    <button class="sb-a" data-cat="embedded" onclick="sbFilter('embedded',this)"><span class="sb-ico">💻</span>Embedded</button>
+    <button class="sb-a" data-cat="automation" onclick="sbFilter('automation',this)"><span class="sb-ico">🏭</span>Automation</button>
+    <button class="sb-a" data-cat="pcb" onclick="sbFilter('pcb',this)"><span class="sb-ico">🔌</span>PCB Design</button>
+    <button class="sb-a" data-cat="mechatronics" onclick="sbFilter('mechatronics',this)"><span class="sb-ico">⚙️</span>Mechatronics</button>
+    </div>
     <div class="sb-div"></div>
     <div class="sb-lbl">Follow Us</div>
     <div class="sb-socials">
@@ -1665,27 +1667,27 @@ body.light .pcard-code{background:rgba(100,80,200,.08);color:#7c3ce8;border-colo
     </section>
     <div style="padding:0 clamp(20px,5vw,72px)">
       <div class="filter-bar" id="fbar">
-        <button class="fbt on" onclick="fCat('all',this)">All</button>
-        <button class="fbt" onclick="fCat('iot',this)">🌐 IoT</button>
-        <button class="fbt" onclick="fCat('arduino',this)">♾️ Arduino</button>
-        <button class="fbt" onclick="fCat('esp32',this)">📶 ESP32</button>
-        <button class="fbt" onclick="fCat('agriculture',this)">🌾 Agriculture</button>
-        <button class="fbt" onclick="fCat('electrical',this)">⚡ Electrical</button>
-        <button class="fbt" onclick="fCat('gsm',this)">📡 GSM</button>
-        <button class="fbt" onclick="fCat('solar',this)">☀️ Solar</button>
-        <button class="fbt" onclick="fCat('rfid',this)">🪪 RFID</button>
-        <button class="fbt" onclick="fCat('motor',this)">⚙️ Motor</button>
-        <button class="fbt" onclick="fCat('robotics',this)">🤖 Robotics</button>
-        <button class="fbt" onclick="fCat('wireless',this)">📶 Wireless</button>
-        <button class="fbt" onclick="fCat('8051',this)">🔬 8051</button>
-        <button class="fbt" onclick="fCat('transformer',this)">🔧 Transformer</button>
-        <button class="fbt" onclick="fCat('powerelectronics',this)">⚡ Power Elec.</button>
-        <button class="fbt" onclick="fCat('plc',this)">🖥️ PLC</button>
-        <button class="fbt" onclick="fCat('simulation',this)">📊 Simulation</button>
-        <button class="fbt" onclick="fCat('embedded',this)">💻 Embedded</button>
-        <button class="fbt" onclick="fCat('automation',this)">🏭 Automation</button>
-        <button class="fbt" onclick="fCat('pcb',this)">🔌 PCB</button>
-        <button class="fbt" onclick="fCat('mechatronics',this)">⚙️ Mechatronics</button>
+        <button class="fbt on" data-cat="all" onclick="fCat('all',this)">All</button>
+        <button class="fbt" data-cat="iot" onclick="fCat('iot',this)">🌐 IoT</button>
+        <button class="fbt" data-cat="arduino" onclick="fCat('arduino',this)">♾️ Arduino</button>
+        <button class="fbt" data-cat="esp32" onclick="fCat('esp32',this)">📶 ESP32</button>
+        <button class="fbt" data-cat="agriculture" onclick="fCat('agriculture',this)">🌾 Agriculture</button>
+        <button class="fbt" data-cat="electrical" onclick="fCat('electrical',this)">⚡ Electrical</button>
+        <button class="fbt" data-cat="gsm" onclick="fCat('gsm',this)">📡 GSM</button>
+        <button class="fbt" data-cat="solar" onclick="fCat('solar',this)">☀️ Solar</button>
+        <button class="fbt" data-cat="rfid" onclick="fCat('rfid',this)">🪪 RFID</button>
+        <button class="fbt" data-cat="motor" onclick="fCat('motor',this)">⚙️ Motor</button>
+        <button class="fbt" data-cat="robotics" onclick="fCat('robotics',this)">🤖 Robotics</button>
+        <button class="fbt" data-cat="wireless" onclick="fCat('wireless',this)">📶 Wireless</button>
+        <button class="fbt" data-cat="8051" onclick="fCat('8051',this)">🔬 8051</button>
+        <button class="fbt" data-cat="transformer" onclick="fCat('transformer',this)">🔧 Transformer</button>
+        <button class="fbt" data-cat="powerelectronics" onclick="fCat('powerelectronics',this)">⚡ Power Elec.</button>
+        <button class="fbt" data-cat="plc" onclick="fCat('plc',this)">🖥️ PLC</button>
+        <button class="fbt" data-cat="simulation" onclick="fCat('simulation',this)">📊 Simulation</button>
+        <button class="fbt" data-cat="embedded" onclick="fCat('embedded',this)">💻 Embedded</button>
+        <button class="fbt" data-cat="automation" onclick="fCat('automation',this)">🏭 Automation</button>
+        <button class="fbt" data-cat="pcb" onclick="fCat('pcb',this)">🔌 PCB</button>
+        <button class="fbt" data-cat="mechatronics" onclick="fCat('mechatronics',this)">⚙️ Mechatronics</button>
       </div>
       <div class="search-row">
         <div class="search-box">
@@ -2299,7 +2301,7 @@ function render(){
 
   const filtered = ALL_PRODUCTS.filter(p=>{
     const catKey = p.cat || getCatKey(p.category||'');
-    const cok = curCat==='all' || catKey===curCat || (p.category||'').toLowerCase().includes(curCat);
+    const cok = curCat==='all' || catKey===curCat;
     const tags = p.tags||[];
     const tagMatch = tags.some(t=>t.toLowerCase().includes(curQ));
     const nameStr = (p.name||p.title||'').toLowerCase();
@@ -2346,7 +2348,7 @@ function render(){
   grid.innerHTML = filtered.map((p,i)=>{
     if(p._type==='fb') return buildFbCard(p, p._fbId);
     // static product card
-    const ico = CAT_ICON[p.cat]||'🔧';
+    const ico = (window.__catEmoji&&window.__catEmoji[p.cat]) || CAT_ICON[p.cat]||'🔧';
     const glow = CAT_GLOW[p.cat]||'rgba(120,60,220,.15)';
     const pl = PLAYLISTS[p.cat]||'https://youtube.com/playlist?list=PLUOZuetJJhTP6xQgCrbhH7uAgovU_9_yz';
     const wl = `https://wa.me/${WA}?text=${waMsg(p.n,p.name||p.title,p.cat,p.productCode)}`;
@@ -2377,21 +2379,18 @@ function render(){
 
 function fCat(cat,btn){
   curCat=cat;
-  document.querySelectorAll('.fbt').forEach(b=>b.classList.remove('on'));
-  if(btn) btn.classList.add('on');
+  document.querySelectorAll('.fbt').forEach(b=>b.classList.toggle('on', b.dataset.cat===cat));
+  document.querySelectorAll('#sbCats .sb-a').forEach(b=>b.classList.toggle('on', b.dataset.cat===cat));
   render();
 }
 function sbFilter(cat,btn){
   curCat=cat;
-  document.querySelectorAll('.sb-a').forEach(b=>b.classList.remove('on'));
-  if(btn) btn.classList.add('on');
-  document.querySelectorAll('.fbt').forEach(b=>{
-    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(`'${cat}'`))b.classList.add('on');
-    else b.classList.remove('on');
-  });
+  document.querySelectorAll('#sbCats .sb-a').forEach(b=>b.classList.toggle('on', b.dataset.cat===cat));
+  document.querySelectorAll('.fbt').forEach(b=>b.classList.toggle('on', b.dataset.cat===cat));
   render();
   document.getElementById('products').scrollIntoView({behavior:'smooth'});
 }
+window.fCat=fCat; window.sbFilter=sbFilter;
 
 function toggleDraw(){
   const mob = document.getElementById('mob');
@@ -2608,7 +2607,7 @@ function showSkeletons(n=4){
 
 window.buildFbCard=function(p, id){
   const catKey = window.getCatKey(p.category||'other');
-  const ico  = CAT_ICON_FB[catKey] || '📦';
+  const ico  = (window.__catEmoji&&window.__catEmoji[catKey]) || CAT_ICON_FB[catKey] || '📦';
   const glow = CAT_GLOW_FB[catKey] || 'rgba(120,60,220,.15)';
   const yt   = p.youtubeId
     ? `https://www.youtube.com/watch?v=${p.youtubeId}`
@@ -2661,9 +2660,50 @@ window.buildFbCard=function(p, id){
   </div>`;
 }
 
+async function loadWebsiteCategories(){
+  try{
+    const snap = await getDocs(collection(db,'categories'));
+    const cats = [];
+    snap.forEach(d=>{
+      const c = d.data();
+      if(!c.name) return;
+      const ms = c.createdAt ? (c.createdAt.toDate ? c.createdAt.toDate().getTime() : new Date(c.createdAt).getTime()) : 0;
+      cats.push({name:String(c.name).trim(), emoji:c.emoji||'📦', _ms:ms});
+    });
+    if(!cats.length) return;            // keep built-in list as fallback
+    cats.sort((a,b)=>(a._ms-b._ms)||a.name.localeCompare(b.name));
+
+    const esc = v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    window.__catEmoji = {};
+    const seen = new Set(), list = [];
+    cats.forEach(c=>{
+      const key = window.getCatKey(c.name);
+      if(seen.has(key)) return;
+      seen.add(key);
+      window.__catEmoji[key] = c.emoji;
+      list.push({key, ...c});
+    });
+
+    // top filter bar
+    const fbar = document.getElementById('fbar');
+    fbar.innerHTML = '<button class="fbt on" data-cat="all">All</button>' +
+      list.map(c=>`<button class="fbt" data-cat="${esc(c.key)}">${esc(c.emoji)} ${esc(c.name)}</button>`).join('');
+    fbar.querySelectorAll('.fbt').forEach(b=>b.addEventListener('click',()=>window.fCat(b.dataset.cat,b)));
+
+    // sidebar
+    const sb = document.getElementById('sbCats');
+    sb.innerHTML = '<button class="sb-a on" data-cat="all"><span class="sb-ico">📂</span>All Projects</button>' +
+      list.map(c=>`<button class="sb-a" data-cat="${esc(c.key)}"><span class="sb-ico">${esc(c.emoji)}</span>${esc(c.name)}</button>`).join('');
+    sb.querySelectorAll('.sb-a').forEach(b=>b.addEventListener('click',()=>window.sbFilter(b.dataset.cat,b)));
+
+    window.fCat('all');
+  }catch(e){ console.warn('Categories load error:', e.message); }
+}
+
 async function loadFirebaseProducts(){
   try{
     showSkeletons(3);
+    await loadWebsiteCategories();
     // const q     = query(collection(db,'products'), orderBy('createdAt','desc'));
      const q = query(collection(db,'products'));
     //query(collection(db,'products'))

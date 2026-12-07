@@ -795,18 +795,33 @@ window.switchPanel = function(name){
 // ── CATEGORIES ────────────────────────────────────
 let allCategories = [];
 
+// Escape text/attribute values coming from Firestore
+function escH(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// Load categories in a stable order (oldest first) so admin and website match
+async function fetchCategoriesOrdered(){
+  const snap = await getDocs(collection(db,'categories'));
+  const list = [];
+  snap.forEach(d=>{
+    const data = d.data();
+    const ms = data.createdAt ? (data.createdAt.toDate ? data.createdAt.toDate().getTime() : new Date(data.createdAt).getTime()) : 0;
+    list.push({id:d.id, _ms:ms, ...data});
+  });
+  list.sort((a,b)=>(a._ms-b._ms)||String(a.name||'').localeCompare(String(b.name||'')));
+  return list;
+}
+
 async function loadCategories(){
   const grid = document.getElementById('catGrid');
   grid.innerHTML = '<p style="color:var(--muted)">Loading categories…</p>';
   try{
-    const snap = await getDocs(collection(db,'categories'));
-    allCategories = [];
-    if(snap.empty){
+    allCategories = await fetchCategoriesOrdered();
+    if(!allCategories.length){
       // Show default built-in list if no custom categories exist yet
       grid.innerHTML = '<p style="color:var(--muted);font-size:.82rem">No custom categories yet. Click <strong>+ Add Category</strong> to create one. Default categories are used in Add/Edit Product dropdowns.</p>';
       return;
     }
-    snap.forEach(d => allCategories.push({id:d.id, ...d.data()}));
     renderCatGrid();
   }catch(e){
     grid.innerHTML = '<p style="color:var(--red)">Error loading categories: '+e.message+'</p>';
@@ -824,8 +839,8 @@ function renderCatGrid(){
       <div style="display:flex;align-items:center;gap:.6rem">
         <span style="font-size:1.5rem">${c.emoji||'📦'}</span>
         <div>
-          <div style="font-weight:600;font-size:.9rem">${c.name||'Unnamed'}</div>
-          ${c.description?`<div style="font-size:.72rem;color:var(--muted)">${c.description}</div>`:''}
+          <div style="font-weight:600;font-size:.9rem">${escH(c.name||'Unnamed')}</div>
+          ${c.description?`<div style="font-size:.72rem;color:var(--muted)">${escH(c.description)}</div>`:''}
         </div>
       </div>
       <div style="display:flex;gap:.5rem;margin-top:.3rem">
@@ -905,10 +920,10 @@ window.deleteCat = async function(id){
 // Populate Add/Edit Product category dropdowns with Firestore categories
 async function populateCategoryDropdowns(){
   try{
-    const snap = await getDocs(collection(db,'categories'));
-    if(snap.empty) return; // keep hardcoded defaults if no custom categories
+    const cats = await fetchCategoriesOrdered();
+    if(!cats.length) return; // keep hardcoded defaults if no custom categories
     const opts = ['<option value="">-- Select --</option>'];
-    snap.forEach(d=>{ const c=d.data(); opts.push(`<option value="${c.name}">${c.emoji||''} ${c.name}</option>`); });
+    cats.forEach(c=>{ opts.push(`<option value="${escH(c.name)}">${escH(c.emoji||'')} ${escH(c.name)}</option>`); });
     const html = opts.join('');
     ['pCategory','eCategory'].forEach(id=>{
       const sel = document.getElementById(id);
@@ -918,7 +933,7 @@ async function populateCategoryDropdowns(){
     const filterCat = document.getElementById('filterCat');
     if(filterCat){
       const filterOpts = ['<option value="">All Categories</option>'];
-      snap.forEach(d=>{ const c=d.data(); filterOpts.push(`<option value="${c.name.toLowerCase()}">${c.name}</option>`); });
+      cats.forEach(c=>{ filterOpts.push(`<option value="${escH(String(c.name||'').toLowerCase())}">${escH(c.name)}</option>`); });
       filterCat.innerHTML = filterOpts.join('');
     }
   }catch(e){ console.warn('Could not load categories for dropdowns:', e.message); }
