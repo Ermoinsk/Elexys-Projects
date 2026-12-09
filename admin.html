@@ -275,7 +275,15 @@ td{padding:.85rem 1rem;vertical-align:middle}
 .pv-close{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 14px 0;background:var(--card)}
 .pv-close button{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--muted);width:32px;height:32px;border-radius:6px;font-size:1rem;cursor:pointer;transition:all .2s}
 .pv-close button:hover{color:#fff;background:rgba(244,63,94,.3)}
-.pv-img{width:100%;max-height:260px;object-fit:cover;display:block}
+.pv-img{width:100%;max-height:340px;object-fit:contain;display:block;background:#05080f}
+.pv-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pv-gi{position:relative;background:#05080f;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pv-gi img{width:100%;height:110px;object-fit:cover;display:block;cursor:zoom-in}
+.pv-gi .bad{height:110px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--red);text-align:center;padding:6px}
+.pv-gi-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;font-size:.65rem;color:var(--muted)}
+.pv-gi-bar button{background:transparent;border:1px solid var(--red);color:var(--red);border-radius:5px;font-size:.65rem;padding:2px 7px;cursor:pointer}
+.pv-gi-bar button:hover{background:var(--red);color:#fff}
+.img-prev{margin-top:8px;max-width:100%;max-height:160px;border-radius:8px;border:1px solid var(--border);display:none;object-fit:contain;background:#05080f}
 .pv-img-ph{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.08))}
 .pv-body{padding:20px 24px 26px}
 .pv-cat{font-size:.65rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
@@ -511,6 +519,7 @@ td{padding:.85rem 1rem;vertical-align:middle}
           <div class="form-group">
             <label>Thumbnail Image URL</label>
             <input type="url" id="pImage" placeholder="https://…/image.jpg (optional)"/>
+            <img class="img-prev" id="pImagePrev" alt="Image preview"/>
           </div>
           <div class="form-group full">
             <label>Detail Page Images (one URL per line, .png/.jpg)</label>
@@ -610,6 +619,7 @@ td{padding:.85rem 1rem;vertical-align:middle}
           <div class="form-group">
             <label>Thumbnail Image URL</label>
             <input type="url" id="eImage" placeholder="https://…/image.jpg (optional)"/>
+            <img class="img-prev" id="eImagePrev" alt="Image preview"/>
           </div>
           <div class="form-group full">
             <label>Detail Page Images (one URL per line, .png/.jpg)</label>
@@ -1159,6 +1169,24 @@ function renderProductCards(products){
   });
 }
 
+// live image preview under the Thumbnail URL fields
+function bindImgPreview(inputId,prevId){
+  const inp=document.getElementById(inputId), img=document.getElementById(prevId);
+  if(!inp||!img) return;
+  const upd=()=>{
+    const v=inp.value.trim();
+    if(!v){img.style.display='none';img.removeAttribute('src');return;}
+    img.onerror=()=>{img.style.display='none'};
+    img.onload=()=>{img.style.display='block'};
+    img.src=v;
+  };
+  inp.addEventListener('input',upd);
+  inp.addEventListener('change',upd);
+  inp._updPrev=upd;
+}
+bindImgPreview('pImage','pImagePrev');
+bindImgPreview('eImage','eImagePrev');
+
 // ── PRODUCT PREVIEW (same details as the main website popup) ──
 function pvEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function closeProductPreview(){
@@ -1203,8 +1231,18 @@ window.openProductPreview=function(id){
           ${item('YouTube Video ID',p.youtubeId)}
           ${item('Added By',p.addedBy)}
         </div>
-        <div class="pv-sec">Image URL</div>
+        <div class="pv-sec">Detail Images (${(p.detailImages||[]).length})</div>
+        ${(p.detailImages||[]).length?`<div class="pv-gal">${p.detailImages.map((u,i)=>`
+          <div class="pv-gi">
+            <img src="${pvEsc(u)}" alt="Detail image ${i+1}" loading="lazy" onclick="window.open(this.src,'_blank')" onerror="this.outerHTML='<div class=&quot;bad&quot;>⚠️ Image failed to load</div>'">
+            <div class="pv-gi-bar"><span>#${i+1}</span><button onclick="removeDetailImage('${pvEsc(id)}',${i})">🗑 Remove</button></div>
+          </div>`).join('')}</div>`:'<div class="pv-item empty">— no detail images added —</div>'}
+        <div class="pv-sec">Main Image URL</div>
         <div class="pv-item${p.imageUrl?'':' empty'}">${p.imageUrl?`<a href="${pvEsc(p.imageUrl)}" target="_blank" style="color:var(--accent)">${pvEsc(p.imageUrl)}</a>`:'— no image set —'}</div>
+        ${p.imageUrl?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-danger btn-sm" onclick="removeProductImage('${pvEsc(id)}')">🗑 Remove Image</button>
+          <button class="btn btn-sm" style="background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.3)" onclick="closeProductPreview();editProduct('${pvEsc(id)}')">🔄 Replace in Edit</button>
+        </div>`:''}
         <div class="pv-sec">WhatsApp Message</div>
         ${p.whatsappMessage?`<div class="pv-wa">${pvEsc(p.whatsappMessage)}</div>`:'<div class="pv-item empty">— default message with product name will be used —</div>'}
         <div class="pv-actions">
@@ -1220,6 +1258,31 @@ window.openProductPreview=function(id){
   ov.addEventListener('click',e=>{ if(e.target===ov) closeProductPreview(); });
   document.body.appendChild(ov);
   document.addEventListener('keydown',pvEsc_key);
+};
+
+window.removeDetailImage=async(id,idx)=>{
+  const p=allProducts.find(x=>x.id===id);
+  if(!p||!p.detailImages||!p.detailImages[idx]) return;
+  if(!confirm('Remove detail image #'+(idx+1)+' from this product?\n\nYou can add a new link later from Edit.')) return;
+  try{
+    const next=p.detailImages.filter((_,i)=>i!==idx);
+    await updateDoc(doc(db,'products',id),{detailImages:next});
+    p.detailImages=next;
+    const box=document.querySelector('.pv-box'), top=box?box.scrollTop:0;
+    openProductPreview(id);
+    const nb=document.querySelector('.pv-box'); if(nb) nb.scrollTop=top;
+  }catch(e){ alert('Could not remove image: '+e.message); }
+};
+window.removeProductImage=async(id)=>{
+  const p=allProducts.find(x=>x.id===id);
+  if(!p||!p.imageUrl) return;
+  if(!confirm('Remove the image link from this product?\n\nThe product stays; only the image link is cleared. You can add a new one later from Edit.')) return;
+  try{
+    await updateDoc(doc(db,'products',id),{imageUrl:''});
+    p.imageUrl='';
+    applySortFilter();
+    openProductPreview(id);
+  }catch(e){ alert('Could not remove image: '+e.message); }
 };
 
 window.copyProductLink=async(id)=>{
@@ -1248,6 +1311,7 @@ window.editProduct=async(id)=>{
     document.getElementById('ePrice').value=p.price||'';
     document.getElementById('eYoutubeId').value=p.youtubeId||'';
     document.getElementById('eImage').value=p.imageUrl||'';
+    document.getElementById('eImage')._updPrev&&document.getElementById('eImage')._updPrev();
     document.getElementById('eDetailImages').value=(p.detailImages||[]).join('\n');
     document.getElementById('ePlatform').value=p.platform||'';
     document.getElementById('eDesc').value=p.description||'';
