@@ -268,6 +268,31 @@ td{padding:.85rem 1rem;vertical-align:middle}
 }
 .search-bar:focus{border-color:var(--accent)}
 
+/* ── PRODUCT PREVIEW MODAL ── */
+.pv-overlay{position:fixed;inset:0;z-index:900;background:rgba(2,4,12,.88);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);animation:fadeIn .2s ease}
+.pv-box{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.pv-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.pv-close{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:12px 14px 0;background:var(--card)}
+.pv-close button{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25);color:var(--muted);width:32px;height:32px;border-radius:6px;font-size:1rem;cursor:pointer;transition:all .2s}
+.pv-close button:hover{color:#fff;background:rgba(244,63,94,.3)}
+.pv-img{width:100%;max-height:260px;object-fit:cover;display:block}
+.pv-img-ph{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(124,58,237,.08))}
+.pv-body{padding:20px 24px 26px}
+.pv-cat{font-size:.65rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.pv-title{font-family:'Orbitron',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.4;margin-bottom:12px}
+.pv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.pv-price{font-family:'Orbitron',sans-serif;color:var(--accent);font-size:1.05rem;font-weight:700}
+.pv-desc{font-size:.88rem;color:#9fb0c8;line-height:1.75;margin-bottom:16px;white-space:pre-wrap}
+.pv-sec{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:16px 0 8px}
+.pv-feat{display:flex;gap:8px;font-size:.84rem;margin-bottom:5px}
+.pv-feat span{color:var(--accent2)}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.pv-grid{grid-template-columns:1fr}}
+.pv-item{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:.55rem .75rem;font-size:.78rem;word-break:break-all}
+.pv-item b{display:block;font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;font-weight:600}
+.pv-item.empty{opacity:.55}
+.pv-wa{white-space:pre-wrap;font-size:.8rem;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:.7rem .9rem;color:#a7f3d0}
+.pv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:768px){
   .sidebar{transform:translateX(-100%)}
   .sidebar.open{transform:translateX(0)}
@@ -1111,7 +1136,7 @@ function renderProductCards(products){
       : '';
 
     grid.innerHTML+=`
-      <div class="product-card" id="pc-${id}">
+      <div class="product-card" id="pc-${id}" style="cursor:pointer" title="Click to preview" onclick="if(!event.target.closest('button,a'))openProductPreview('${id}')">
         <div class="product-thumb">${thumb}</div>
         <div>
           <div class="product-name">${p.name||'Unnamed'}</div>
@@ -1133,6 +1158,69 @@ function renderProductCards(products){
       </div>`;
   });
 }
+
+// ── PRODUCT PREVIEW (same details as the main website popup) ──
+function pvEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function closeProductPreview(){
+  document.querySelector('.pv-overlay')?.remove();
+  document.removeEventListener('keydown',pvEsc_key);
+}
+function pvEsc_key(e){ if(e.key==='Escape') closeProductPreview(); }
+window.closeProductPreview=closeProductPreview;
+window.openProductPreview=function(id){
+  const p=allProducts.find(x=>x.id===id);
+  if(!p) return;
+  closeProductPreview();
+  const stockTxt = p.stock==='out'?'Out of Stock':p.stock==='limited'?'Limited Stock':'In Stock';
+  const stockCls = p.stock==='out'?'badge-red':p.stock==='limited'?'badge-yellow':'badge-green';
+  const img = p.imageUrl
+    ? `<img class="pv-img" src="${pvEsc(p.imageUrl)}" alt="${pvEsc(p.name)}" onerror="this.outerHTML='<div class=&quot;pv-img-ph&quot;>⚠️ Image failed to load</div>'">`
+    : `<div class="pv-img-ph">${getCategoryEmoji(p.category)}</div>`;
+  const feats=(p.features||[]).length
+    ? `<div class="pv-sec">Features</div>${p.features.map(f=>`<div class="pv-feat"><span>▸</span>${pvEsc(f)}</div>`).join('')}` : '';
+  const item=(label,val)=>`<div class="pv-item${val?'':' empty'}"><b>${label}</b>${val?pvEsc(val):'— not set —'}</div>`;
+  const ytUrl = p.youtubeId ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.youtubeId)}` : '';
+  const html=`
+    <div class="pv-box">
+      <div class="pv-close"><button onclick="closeProductPreview()" title="Close (Esc)">✕</button></div>
+      ${img}
+      <div class="pv-body">
+        <div class="pv-cat">${pvEsc(p.category||'No category')}</div>
+        <div class="pv-title">${pvEsc(p.name||'Unnamed')}</div>
+        <div class="pv-row">
+          <div class="pv-price">₹${Number(p.price||0).toLocaleString('en-IN')}</div>
+          <span class="badge ${stockCls}">${stockTxt}</span>
+          ${p.productCode?`<span class="product-code">🔖 ${pvEsc(p.productCode)}</span>`:''}
+        </div>
+        ${p.description?`<div class="pv-desc">${pvEsc(p.description)}</div>`:''}
+        ${feats}
+        <div class="pv-sec">Product Details</div>
+        <div class="pv-grid">
+          ${item('Platform',p.platform)}
+          ${item('Delivery',p.delivery)}
+          ${item('Product Code',p.productCode)}
+          ${item('Added',fmtDate(p.createdAt))}
+          ${item('YouTube Video ID',p.youtubeId)}
+          ${item('Added By',p.addedBy)}
+        </div>
+        <div class="pv-sec">Image URL</div>
+        <div class="pv-item${p.imageUrl?'':' empty'}">${p.imageUrl?`<a href="${pvEsc(p.imageUrl)}" target="_blank" style="color:var(--accent)">${pvEsc(p.imageUrl)}</a>`:'— no image set —'}</div>
+        <div class="pv-sec">WhatsApp Message</div>
+        ${p.whatsappMessage?`<div class="pv-wa">${pvEsc(p.whatsappMessage)}</div>`:'<div class="pv-item empty">— default message with product name will be used —</div>'}
+        <div class="pv-actions">
+          ${ytUrl?`<a class="btn btn-sm" href="${ytUrl}" target="_blank" style="background:rgba(255,0,0,.15);color:#f87171;border:1px solid rgba(248,113,113,.3)">▶ Watch on YouTube</a>`:''}
+          <button class="btn btn-sm" style="background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.3)" onclick="closeProductPreview();editProduct('${pvEsc(id)}')">✏️ Edit</button>
+          <button class="btn btn-sm" style="background:transparent;border:1px solid var(--border);color:var(--muted)" onclick="closeProductPreview()">Close</button>
+        </div>
+      </div>
+    </div>`;
+  const ov=document.createElement('div');
+  ov.className='pv-overlay';
+  ov.innerHTML=html;
+  ov.addEventListener('click',e=>{ if(e.target===ov) closeProductPreview(); });
+  document.body.appendChild(ov);
+  document.addEventListener('keydown',pvEsc_key);
+};
 
 window.copyProductLink=async(id)=>{
   const base=location.href.split('#')[0].split('?')[0].replace(/admin\.html$/,'');
