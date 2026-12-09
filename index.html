@@ -1700,6 +1700,8 @@ body.light .pcard-code{background:rgba(100,80,200,.08);color:#7c3ce8;border-colo
           padding:10px 14px;outline:none;cursor:pointer;transition:border-color .2s;
           letter-spacing:.3px;
         " title="Sort products">
+          <option value="code-asc" selected>🔖 Product Code: A → Z</option>
+          <option value="code-desc">🔖 Product Code: Z → A</option>
           <option value="default">⇅ Default Order</option>
           <option value="name-asc">A → Z</option>
           <option value="name-desc">Z → A</option>
@@ -2319,7 +2321,17 @@ function render(){
   });
 
   // Apply sorting
-  if(sortVal === 'name-asc'){
+  if(sortVal === 'code-asc' || sortVal === 'code-desc'){
+    // natural order (ELX-2 before ELX-10); products without a code always go last
+    const dir = sortVal === 'code-asc' ? 1 : -1;
+    filtered.sort((a,b)=>{
+      const av=(a.productCode||'').trim(), bv=(b.productCode||'').trim();
+      if(!av && !bv) return 0;
+      if(!av) return 1;
+      if(!bv) return -1;
+      return dir * av.localeCompare(bv, undefined, {numeric:true, sensitivity:'base'});
+    });
+  } else if(sortVal === 'name-asc'){
     filtered.sort((a,b)=>(a.name||a.title||'').localeCompare(b.name||b.title||''));
   } else if(sortVal === 'name-desc'){
     filtered.sort((a,b)=>(b.name||b.title||'').localeCompare(a.name||a.title||''));
@@ -2807,3 +2819,6 @@ loadFirebaseProducts();
      background. */
 })();
 </script>
+
+</body>
+</html>
